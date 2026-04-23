@@ -1,0 +1,119 @@
+%Initializing values for Bairstows method to pull out first factor in
+%(x^2-rx-s) form
+%Defining the b's and the c's
+r=0;
+s=0; 
+b1=1;
+b2=-9;
+b3=25;
+b4=-5;
+bn=-26;
+bn1=4;
+c1=b1;
+c2=b2+(r*c1);
+c3=b3+(r*c2)+(s*c1);
+c4=b4+(r*c3)+(s*c2)
+cn=bn+(r*c4)+(s*c3);
+%Defining deltaR and deltaS
+deltaR=((-bn*c4)-(-bn1*c3))/((c4*c4)-(cn*c3));
+deltaS=((c4*-bn1)-(cn*-bn))/((c4*c4)-(cn*c3));
+%Defining new value of r
+r=r+deltaR;
+s=s+deltaS;
+%Defining Convergence criteria
+q=abs(deltaR/r);
+w=abs(deltaS);
+for i=0:10000
+    if q > 0.0001
+        %redifing the b's and c's and updating them
+        b2=-9+(r*b1);
+        b3=25+(r*b2)+(s*b1);
+        b4=-5+(r*b3)+(s*b2);
+        bn=-26+(r*b4)+(s*b3);
+        bn1=4+(r*bn)+(s*b4)
+        c1=b1;
+        c2=b2+(r*c1);
+        c3=b3+(r*c2)+(s*c1);
+        c4=b4+(r*c3)+(s*c2)
+        cn=bn+(r*c4)+(s*c3);
+        %updating deltaR and deltaS
+        deltaR=((-bn*c4)-(-bn1*c3))/((c4*c4)-(cn*c3));
+        deltaS=((c4*-bn1)-(cn*-bn))/((c4*c4)-(cn*c3));
+        %Calulating the new r and s values
+        r=r+deltaR;
+        s=s+deltaS;
+        %Updating the value of the convergence criteria
+        q=abs(deltaR/r);
+        w=abs(deltaS);
+
+      %if statement for if the convergence crieria is met to output the s and r values
+     if q < 0.0001
+         r
+         s
+         i
+         break
+     end
+    end
+end
+
+for p=0:100
+    %Initializing variables
+r2=0;
+s2=0;
+%Defining inital b's an c's
+b12=1;
+b22=-8.3856+(r2*b1);
+bn2=21.1645+(r2*b22)+(s2*b1);
+bn12=-3.0370+(r2*bn2)+(s2*b22);
+c12=b12;
+c22=b22+(r2*c12);
+cn2=bn2+(r2*c22)+(s2*c12);
+%Defining deltaR and deltaS
+deltaR2=((-bn2*c22)-(-bn12*c12))/((c22*c22)-(cn2*c12));
+deltaS2=((c22*-bn12)-(cn2*-bn2))/((c22*c22)-(cn2*c12));
+%Updating rhe r and s values
+r2=r2+deltaR2;
+s2=s2+deltaS2;
+%Convergence check criteria
+q2=abs(deltaR2/r2);
+w2=abs(deltaS2);
+% For loop to run iteration
+for i=0:10000
+    if q2 > 0.0001
+        % redfining the b's and c's with each r update
+        b12=1;
+        b22=-8.3856+(r2*b1);
+        bn2=21.1645+(r2*b22)+(s2*b1);
+        bn12=-3.0370+(r2*bn2)+(s2*b22);
+        c12=b12;
+        c22=b22+(r2*c12);
+        cn2=bn2+(r2*c22)+(s2*c12);
+        %updating the deltaR and deltaS values
+        deltaR2=((-bn2*c22)-(-bn12*c12))/((c22*c22)-(cn2*c12));
+        deltaS2=((c22*-bn12)-(cn2*-bn2))/((c22*c22)-(cn2*c12));
+        %Updating new r and s values
+        r2=r2+deltaR2;
+        s2=s2+deltaS2;
+        %Updating convergence criteria value
+        q2=abs(deltaR2/r2); 
+     if q2 < 0.0001
+         r2
+         s2
+         i
+         break
+     end
+    end
+end
+break
+end
+%Solving for the roots 
+root1=(r +(sqrt(r.^2 +(4*s))))/2
+root2=(r -(sqrt(r.^2 +(4*s))))/2
+root3=(r2 +(sqrt(r2.^2 +(4*s2))))/2
+root4=(r2 -(sqrt(r2.^2 +(4*s2))))/2
+root5=0.1525
+%Plugging the roots back in
+
+froot3=root3.^5 - (9*(root3.^4)) + (25*(root3.^3)) - (5*(root3.^2))- (26*root3) +4
+froot4=root4.^5 - (9*(root4.^4)) + (25*(root4.^3)) - (5*(root4.^2))- (26*root4) +4
+froot5=root5.^5 - (9*(root5.^4)) + (25*(root5.^3)) - (5*(root5.^2))- (26*root5) +4
